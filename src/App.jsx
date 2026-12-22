@@ -24,12 +24,12 @@ export default function App() {
       </div>
     }>
       <Routes>
-        <Route path="/" element={<Navigate to="/registration" replace />} />
-        <Route path="/index.html" element={<Navigate to="/registration" replace />} />
+        <Route path="/" element={<Navigate to="/home" replace />} />
+        <Route path="/index.html" element={<Navigate to="/home" replace />} />
         <Route path="/home" element={<HomePage />} />
         <Route path="/home.html" element={<Navigate to="/home" replace />} />
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/registration" element={<RegistrationPage />} />
+        <Route path="/login" element={<Navigate to="/home" replace />} />
+        <Route path="/registration" element={<Navigate to="/home" replace />} />
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/team" element={<TeamPage />} />
         <Route path="/income" element={<IncomePage />} />
