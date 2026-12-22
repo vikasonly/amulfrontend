@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://amulbackend-8fff.onrender.com/api/$1"
+    },
+    { "source": "/(.*)", "destination": "/" }
+  ]
+}
