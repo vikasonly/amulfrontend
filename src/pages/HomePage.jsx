@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { apiFetch, showToastById, loadRazorpay, API_BASE } from '../lib/api.js';
+import { apiFetch, showToastById, submitPayuForm, API_BASE } from '../lib/api.js';
 import '../styles/Home.css';
 
 export default function HomePage() {
@@ -103,52 +103,10 @@ async function purchaseProduct() {
       return;
     }
     if (!res.ok) throw new Error(data.error || 'Unable to create payment order');
-    gatewayOrderId = data.razorpayOrderId;
-    await loadRazorpay();
+    gatewayOrderId = data.txnid;
     document.getElementById("gLoader").classList.remove("show");
     closeBuy();
-
-    let paymentHandled = false;
-    const checkout = new window.Razorpay({
-      key: data.keyId,
-      amount: data.amount,
-      currency: data.currency,
-      order_id: gatewayOrderId,
-      name: 'Amul Ghee',
-      description: data.productName,
-      method: { upi: true, card: true, netbanking: true, wallet: true },
-      theme: { color: '#E60012' },
-      handler: async response => {
-        paymentHandled = true;
-        try {
-          const verifyResponse = await apiFetch('/api/payment/verify', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(response)
-          });
-          if (!verifyResponse.ok && verifyResponse.status !== 202) {
-            const result = await verifyResponse.json().catch(() => ({}));
-            throw new Error(result.error || 'Payment verification failed');
-          }
-        } catch (error) {
-          showToast(error.message || 'Checking payment status…', 4);
-        }
-        navigate(`/payment-result?orderId=${encodeURIComponent(gatewayOrderId)}`);
-      },
-      modal: {
-        ondismiss: async () => {
-          if (paymentHandled) return;
-          await apiFetch(`/api/payment/cancel/${encodeURIComponent(gatewayOrderId)}`, { method: 'POST' }).catch(() => {});
-          showToast('Payment cancelled. You can try again.', 4);
-        }
-      }
-    });
-    checkout.on('payment.failed', response => {
-      const message = response?.error?.description || 'Payment failed. Please try again.';
-      showToast(message, 4);
-      navigate(`/payment-result?orderId=${encodeURIComponent(gatewayOrderId)}`);
-    });
-    checkout.open();
+    submitPayuForm(data);
   } catch (err) {
     document.getElementById("gLoader").classList.remove("show");
     if (gatewayOrderId) {

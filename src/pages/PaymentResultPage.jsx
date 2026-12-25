@@ -112,7 +112,7 @@ export default function PaymentResultPage() {
               ? transaction?.failureReason || 'No purchase or recharge was activated.'
               : status === 'cancelled'
                 ? 'No payment was taken. You can try again when ready.'
-                : 'We are confirming the payment with Razorpay. This page will refresh automatically.'}
+                : 'We are confirming the payment with PayU. This page will refresh automatically.'}
         </p>
         {error && <p className="payment-result-error" role="alert">{error}</p>}
         {transaction && (

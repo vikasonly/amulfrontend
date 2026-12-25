@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { apiFetch, showToastById, loadRazorpay, API_BASE } from '../lib/api.js';
+import { apiFetch, showToastById, submitPayuForm, API_BASE } from '../lib/api.js';
 import '../styles/Recharge.css';
 
 export default function RechargePage() {
@@ -52,8 +52,6 @@ async function submitRecharge() {
   btn.disabled = true;
   btn.textContent = 'Creating payment...';
   let gatewayOrderId;
-  let checkoutOpened = false;
-  let paymentHandled = false;
   try {
     const res = await apiFetch('/api/payment/create-order', {
       method: 'POST',
@@ -63,64 +61,15 @@ async function submitRecharge() {
     const data = await res.json().catch(() => ({}));
     if (res.status === 401) { showToast('Please login first'); setTimeout(() => navigate('/login'), 800); return; }
     if (!res.ok) throw new Error(data.error || 'Failed to create payment');
-    gatewayOrderId = data.razorpayOrderId;
-    await loadRazorpay();
-    const rzp = new window.Razorpay({
-      key: data.keyId,
-      amount: data.amount,
-      currency: data.currency || 'INR',
-      order_id: data.razorpayOrderId,
-      name: 'Amul Ghee',
-      description: 'Wallet recharge',
-      method: { upi: true, card: true, netbanking: true, wallet: true },
-      theme: { color: '#E60012' },
-      handler: async function (response) {
-        paymentHandled = true;
-        btn.textContent = 'Verifying payment...';
-        try {
-          const vRes = await apiFetch('/api/payment/verify', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(response)
-          });
-          if (!vRes.ok && vRes.status !== 202) {
-            const vData = await vRes.json().catch(() => ({}));
-            throw new Error(vData.error || 'Payment verification failed');
-          }
-        } catch (err) {
-          showToast(err.message || 'Checking payment status…');
-        }
-        navigate(`/payment-result?orderId=${encodeURIComponent(gatewayOrderId)}`);
-      },
-      modal: {
-        ondismiss: async function () {
-          if (!paymentHandled) {
-            await apiFetch(`/api/payment/cancel/${encodeURIComponent(gatewayOrderId)}`, { method: 'POST' }).catch(() => {});
-            showToast('Payment cancelled. You can try again.');
-          }
-          btn.disabled = false;
-          btn.textContent = orig;
-        }
-      }
-    });
-    rzp.on('payment.failed', function (resp) {
-      const reason = resp && resp.error && resp.error.description ? resp.error.description : 'Payment failed';
-      showToast(reason);
-      navigate(`/payment-result?orderId=${encodeURIComponent(gatewayOrderId)}`);
-    });
-    checkoutOpened = true;
-    rzp.open();
+    gatewayOrderId = data.txnid;
+    submitPayuForm(data);
   } catch (err) {
-    checkoutOpened = false;
     showToast(err.message || 'Payment failed');
     if (gatewayOrderId) {
       await apiFetch(`/api/payment/cancel/${encodeURIComponent(gatewayOrderId)}`, { method: 'POST' }).catch(() => {});
     }
-  } finally {
-    if (!checkoutOpened) {
-      btn.disabled = false;
-      btn.textContent = orig;
-    }
+    btn.disabled = false;
+    btn.textContent = orig;
   }
 }
 

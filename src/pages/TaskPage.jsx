@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { apiFetch, showToastById, loadRazorpay, API_BASE } from '../lib/api.js';
+import { apiFetch, showToastById, API_BASE } from '../lib/api.js';
 import '../styles/Task.css';
 
 export default function TaskPage() {

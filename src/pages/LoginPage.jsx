@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { apiFetch, showToastById, loadRazorpay, API_BASE } from '../lib/api.js';
+import { apiFetch, showToastById, API_BASE } from '../lib/api.js';
 import '../styles/Login.css';
 
 export default function LoginPage() {

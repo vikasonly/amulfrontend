@@ -21,13 +21,18 @@ export function showToastById(id, msg, ms) {
   t._timer = setTimeout(() => t.classList.remove('show'), ms || 2000);
 }
 
-export function loadRazorpay() {
-  return new Promise((resolve, reject) => {
-    if (window.Razorpay) return resolve(true);
-    const s = document.createElement('script');
-    s.src = 'https://checkout.razorpay.com/v1/checkout.js';
-    s.onload = () => resolve(true);
-    s.onerror = () => reject(new Error('Failed to load payment checkout'));
-    document.body.appendChild(s);
+export function submitPayuForm(data) {
+  const form = document.createElement('form');
+  form.method = 'POST';
+  form.action = data.payuUrl;
+  const fields = ['key', 'txnid', 'amount', 'productinfo', 'firstname', 'email', 'phone', 'surl', 'furl', 'hash'];
+  fields.forEach(field => {
+    const input = document.createElement('input');
+    input.type = 'hidden';
+    input.name = field;
+    input.value = data[field] || '';
+    form.appendChild(input);
   });
+  document.body.appendChild(form);
+  form.submit();
 }
