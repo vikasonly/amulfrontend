@@ -5,8 +5,10 @@ import '../styles/Income.css';
 
 export default function IncomePage() {
   const navigate = useNavigate();
-  const [transactions, setTransactions] = useState([]);
-  const [historyError, setHistoryError] = useState('');
+const [transactions, setTransactions] = useState([]);
+const [historyError, setHistoryError] = useState('');
+const [totalInvested, setTotalInvested] = useState(0);
+const [activePlans, setActivePlans] = useState(0);
 
   useEffect(() => {
 
@@ -49,7 +51,13 @@ if (timerEl) {
       .then(async response => {
         const data = await response.json().catch(() => ({}));
         if (!response.ok) throw new Error(data.error || 'Unable to load transaction history.');
-        if (active) setTransactions(data.items || []);
+        if (active) {
+          const items = data.items || [];
+          setTransactions(items);
+          const paidPlans = items.filter(t => t.type === 'product' && t.status === 'paid');
+          setActivePlans(paidPlans.length);
+          setTotalInvested(paidPlans.reduce((s, t) => s + Number(t.amount || 0), 0));
+        }
       })
       .catch(error => {
         if (active) setHistoryError(error.message || 'Unable to load transaction history.');
@@ -81,8 +89,8 @@ if (timerEl) {
               <path d="M16 12.5h4v2h-4a1 1 0 0 1-1-1v0a1 1 0 0 1 1-1z" />
             </svg>
           </div>
-          <div className="stats-val">₹0</div>
-          <div className="stats-lbl">Total invested</div>
+<div className="stats-val">₹{Number(totalInvested).toLocaleString('en-IN')}</div>
+           <div className="stats-lbl">Total invested</div>
         </div>
 
         <div className="stats-col">
@@ -104,8 +112,8 @@ if (timerEl) {
               <circle cx="12" cy="12" r="3" />
             </svg>
           </div>
-          <div className="stats-val">0</div>
-          <div className="stats-lbl">Active plans</div>
+<div className="stats-val">{activePlans}</div>
+           <div className="stats-lbl">Active plans</div>
         </div>
 
         <div className="stats-col">
