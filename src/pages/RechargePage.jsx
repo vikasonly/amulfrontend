@@ -43,8 +43,8 @@ function showToast(msg) {
 
 async function submitRecharge() {
   const val = Number(document.getElementById('amtInput').value);
-  if (!Number.isInteger(val) || val < 150 || val > 50000) {
-    showToast('Recharge amount must be between ₹150 and ₹50,000');
+  if (!Number.isInteger(val) || val < 10 || val > 50000) {
+    showToast('Recharge amount must be between ₹10 and ₹50,000');
     return;
   }
   const btn = document.querySelector('.submit-btn');
@@ -105,7 +105,7 @@ async function submitRecharge() {
         <p>Select or enter your preferred recharge amount.</p>
         <div className="amtfield">
           <span className="cur">₹</span>
-          <input type="number" id="amtInput" inputMode="numeric" min="150" max="50000" step="1" placeholder="0" onInput={(e) => syncAmt(e.currentTarget.value)} />
+          <input type="number" id="amtInput" inputMode="numeric" min="10" max="50000" step="1" placeholder="0" onInput={(e) => syncAmt(e.currentTarget.value)} />
           <button type="button" className="clear" onClick={(e) => clearAmt()} aria-label="Clear amount">✕</button>
         </div>
         <div className="amtgrid">
@@ -160,7 +160,7 @@ async function submitRecharge() {
       <section className="rules-card">
         <h3>Recharge Instructions</h3>
         <ul className="rules-list">
-          <li>Minimum single recharge amount is ₹150.</li>
+          <li>Minimum single recharge amount is ₹10.</li>
           <li>Do not save old UPI IDs or QR codes for repeat payments.</li>
           <li>If balance does not update within 5 minutes, contact Support with your UTR number.</li>
         </ul>
