@@ -8,6 +8,7 @@ export default function HomePage() {
 const selectedProductIdRef = useRef(null);
 const hasSpecialOfferRef = useRef(false);
 const userBalanceRef = useRef(0);
+const walletBalanceRef = useRef(0);
 const catalogReadyRef = useRef(false);
 let hideTimer = null;
 
@@ -63,6 +64,15 @@ function openBuy(btn) {
   const imgEl = document.getElementById("cfImg");
   if (image) { imgEl.style.backgroundImage = "url('" + image + "')"; imgEl.textContent = ''; }
   else { imgEl.style.backgroundImage = ''; imgEl.style.background = 'linear-gradient(135deg,#FF6B7D,#E60012,#A80010)'; imgEl.textContent = '🍫'; }
+  // fetch wallet balance
+  apiFetch('/api/auth/me').then(async (r) => {
+    if (r.ok) {
+      const u = await r.json();
+      walletBalanceRef.current = Number(u.walletBalance || 0);
+      const w = document.getElementById('cfWallet');
+      if (w) w.textContent = '₹' + walletBalanceRef.current.toFixed(2);
+    }
+  }).catch(() => {});
   document.getElementById("confirmOv").classList.add("show");
   document.getElementById("confirmCard").classList.add("show");
 }
@@ -83,16 +93,20 @@ function closeService() {
   document.getElementById("svcSheet").classList.remove("show");
 }
 
-async function purchaseProduct() {
+async function purchaseFromWallet() {
   if (!selectedProductIdRef.current) return;
   document.getElementById("gLoader").classList.add("show");
   const pid = selectedProductIdRef.current;
-  let gatewayOrderId;
   try {
-    const res = await apiFetch('/api/payment/create-order', {
+    const meRes = await apiFetch('/api/auth/me');
+    if (meRes.ok) {
+      const me = await meRes.json();
+      walletBalanceRef.current = Number(me.walletBalance || 0);
+    }
+    const res = await apiFetch('/api/payment/wallet-purchase', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ type: 'product', productId: pid, quantity: 1 })
+      body: JSON.stringify({ productId: pid, quantity: 1 })
     });
     const data = await res.json().catch(() => ({}));
     if (res.status === 401) {
@@ -102,17 +116,23 @@ async function purchaseProduct() {
       setTimeout(() => navigate('/login'), 700);
       return;
     }
-    if (!res.ok) throw new Error(data.error || 'Unable to create payment order');
-    gatewayOrderId = data.txnid;
+    if (!res.ok) throw new Error(data.error || 'Unable to purchase from wallet');
     document.getElementById("gLoader").classList.remove("show");
     closeBuy();
-    submitPayuForm(data);
+    showToast('Plan purchased successfully from wallet.', 4);
+    // refresh
+    try {
+      const meRes2 = await apiFetch('/api/auth/me');
+      if (meRes2.ok) {
+        const me2 = await meRes2.json();
+        walletBalanceRef.current = Number(me2.walletBalance || 0);
+        const w = document.getElementById('walletBalanceVal');
+        if (w) w.textContent = '₹' + walletBalanceRef.current.toFixed(2);
+      }
+    } catch (e) {}
   } catch (err) {
     document.getElementById("gLoader").classList.remove("show");
-    if (gatewayOrderId) {
-      await apiFetch(`/api/payment/cancel/${encodeURIComponent(gatewayOrderId)}`, { method: 'POST' }).catch(() => {});
-    }
-    showToast(err.message || 'Unable to start payment. Please try again.', 4);
+    showToast(err.message || 'Unable to purchase from wallet. Please try again.', 4);
   }
 }
 
@@ -581,9 +601,13 @@ return () => {
                     <div className="m-val" id="cfDays">0 Days</div>
                 </div>
             </div>
+            <div className="cf-wallet" style={{ marginTop: 10, fontSize: 13, color: '#555' }}>
+                Wallet balance: <strong id="cfWallet">₹0</strong>
+            </div>
             <div className="cf-actions">
                 <button type="button" className="cf-no" onClick={(e) => closeBuy()}>No</button>
-                <button type="button" className="cf-yes" id="bsConfirm">Yes, Buy</button>
+                <button type="button" className="cf-wallet-btn" id="bsWallet" onClick={(e) => purchaseFromWallet()}>Pay from Wallet</button>
+                <button type="button" className="cf-yes" id="bsConfirm">Pay Directly</button>
             </div>
         </div>
         <div className="sheet-ov" id="svcOv" onClick={(e) => closeService()}></div>
