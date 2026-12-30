@@ -22,6 +22,19 @@ async function loadProfile() {
     if (!res.ok) return;
     const u = await res.json();
     setWalletBalance(Number(u.walletBalance) || 0);
+    try {
+      const pr = await apiFetch('/api/profile');
+      if (pr.ok) {
+        const pd = await pr.json();
+        const prof = pd.profile || {};
+        const ab = document.getElementById('availableBalanceVal');
+        if (ab) ab.textContent = '₹' + Number(prof.availableBalance || 0).toFixed(2);
+        const rb = document.getElementById('rechargeBalanceVal');
+        if (rb) rb.textContent = '₹' + Number(prof.rechargeBalance || 0).toFixed(2);
+        const ti = document.getElementById('totalIncomeVal');
+        if (ti) ti.textContent = '₹' + Number(prof.totalIncome || 0).toFixed(2);
+      }
+    } catch (e) {}
     const mob = u.mobileNumber || '';
     if (mob) {
       document.getElementById('profMobile').textContent = mob.slice(0, 3) + '***' + mob.slice(-4);
