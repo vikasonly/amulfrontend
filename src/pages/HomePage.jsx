@@ -93,6 +93,39 @@ function closeService() {
   document.getElementById("svcSheet").classList.remove("show");
 }
 
+async function purchaseProduct() {
+  if (!selectedProductIdRef.current) return;
+  document.getElementById("gLoader").classList.add("show");
+  const pid = selectedProductIdRef.current;
+  let gatewayOrderId;
+  try {
+    const res = await apiFetch('/api/payment/create-order', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type: 'product', productId: pid, quantity: 1 })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 401) {
+      document.getElementById("gLoader").classList.remove("show");
+      closeBuy();
+      showToast('Please login to purchase.');
+      setTimeout(() => navigate('/login'), 700);
+      return;
+    }
+    if (!res.ok) throw new Error(data.error || 'Unable to create payment order');
+    gatewayOrderId = data.txnid;
+    document.getElementById("gLoader").classList.remove("show");
+    closeBuy();
+    submitPayuForm(data);
+  } catch (err) {
+    document.getElementById("gLoader").classList.remove("show");
+    if (gatewayOrderId) {
+      await apiFetch(`/api/payment/cancel/${encodeURIComponent(gatewayOrderId)}`, { method: 'POST' }).catch(() => {});
+    }
+    showToast(err.message || 'Unable to start payment. Please try again.', 4);
+  }
+}
+
 async function purchaseFromWallet() {
   if (!selectedProductIdRef.current) return;
   document.getElementById("gLoader").classList.add("show");
