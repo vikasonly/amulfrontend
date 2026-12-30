@@ -297,7 +297,7 @@ return () => {
             <div className="banner">
                 <div className="banner-track" id="bannerTrack">
 
-                    <div className="banner-slide" style={{backgroundImage: "url('/image/2A40133C-EDE6-4E79-8B52-C33850A9968E.png')", backgroundSize: "cover", backgroundRepeat: "no-repeat", backgroundPosition: "center"}}>
+                    <div className="banner-slide" style={{backgroundImage: "url('/image/2A40133C-EDE6-4E79-8B52-C33850A9968E.png')", backgroundSize: "cover", backgroundRepeat: "no-repeat", backgroundPosition: "top"}}>
                     </div>
                     <button type="button" className="banner-nav banner-nav--prev" id="bannerPrev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path fill="currentColor" d="M11.596 8.303L8.165 11.63a.5.5 0 0 0 0 .74l6.63 6.43c.414.401 1.205.158 1.205-.37v-5.723z" />
