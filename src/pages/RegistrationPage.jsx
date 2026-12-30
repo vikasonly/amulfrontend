@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { apiFetch, showToastById, API_BASE } from '../lib/api.js';
+import amulLogo from '../assets/images/amul-ghee-logo.png';
 import '../styles/Registration.css';
 
 export default function RegistrationPage() {
@@ -135,18 +136,11 @@ window.switchMode = switchMode;
   <main className="theme-screen">
     <div className="auth-shell">
       <div className="top-seal">
-        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Amul Seal">
-          <defs>
-            <linearGradient id="sealGold" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#FFF099" />
-              <stop offset="50%" stopColor="#FFC719" />
-              <stop offset="100%" stopColor="#CC7A00" />
-            </linearGradient>
-          </defs>
-          <circle cx="50" cy="50" r="45" fill="url(#sealGold)" stroke="#FFF8CC" strokeWidth="3" />
-          <circle cx="50" cy="50" r="39" fill="none" stroke="#9C5600" strokeWidth="1.4" strokeDasharray="3 2" />
-          <text x="50" y="57" textAnchor="middle" fill="#E60012" fontFamily="Playfair Display, Georgia, serif" fontStyle="italic" fontWeight="900" fontSize="23">Amul</text>
-        </svg>
+        <img
+          src={amulLogo}
+          alt="Amul Pure & Healthy Ghee"
+          className="top-seal-logo"
+        />
       </div>
 
       <section className="auth-card" aria-label="Registration Form">

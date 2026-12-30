@@ -75,13 +75,21 @@
 
     .page-registration .top-seal {
       position: absolute;
-      top: -4px;
+      top: -35px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 5;
-      width: 82px;
-      height: 82px;
-      filter: drop-shadow(0 6px 12px rgba(90, 45, 0, 0.35));
+      z-index: 10;
+      width: 90px;
+      height: 90px;
+      filter: drop-shadow(0 4px 8px rgba(90, 45, 0, 0.25));
+    }
+
+    .page-registration .top-seal-logo {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      border-radius: 50%;
     }
 
     .page-registration .auth-card {
