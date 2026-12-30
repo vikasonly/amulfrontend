@@ -203,6 +203,9 @@
       font-weight: 800;
       color: var(--red);
       line-height: 1.2;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .page-team .team-lbl {
@@ -696,13 +699,10 @@
       }
     }
 
-    @media (max-width: 360px) {
-      .page-team .team-val {
-        font-size: 15px;
-      }
-
+    @media (max-width: 480px) {
       .page-team .team-stats {
         grid-template-columns: 1fr;
+        margin: -30px 14px 0;
       }
 
       .page-team .team-col+.team-col {
@@ -710,6 +710,16 @@
         border-top: 1px solid #F6E6E8;
         margin-top: 10px;
         padding-top: 12px;
+      }
+
+      .page-team .team-val {
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+      }
+
+      .page-team .team-val {
+        font-size: 15px;
       }
 
       .page-team .grow-banner {
