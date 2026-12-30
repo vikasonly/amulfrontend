@@ -56,13 +56,6 @@ document.querySelectorAll("[data-copy]").forEach((btn) => {
     const m1 = document.getElementById('l1Members'); if (m1) m1.textContent = (s.level1Count || 0) + ' members';
     const m2 = document.getElementById('l2Members'); if (m2) m2.textContent = (s.level2Count || 0) + ' members';
     const m3 = document.getElementById('l3Members'); if (m3) m3.textContent = (s.level3Count || 0) + ' members';
-
-    const totalMembers = (s.level1Count || 0) + (s.level2Count || 0) + (s.level3Count || 0);
-    const tc = document.getElementById('team-count'); if (tc) tc.textContent = totalMembers;
-    const teamRecharge = Object.values(t || {}).reduce((sum, v) => sum + Number(v || 0), 0);
-    const tr = document.getElementById('teamRecharge'); if (tr) tr.textContent = '₹' + teamRecharge.toFixed(2);
-    const tw = document.getElementById('teamWithdraw'); if (tw) tw.textContent = '₹0.00';
-    const tm = document.getElementById('teamMembers'); if (tm) tm.textContent = totalMembers;
   } catch (e) {}
 })();
 
@@ -74,10 +67,10 @@ document.querySelectorAll("[data-copy]").forEach((btn) => {
 
   <div className="page">
     
-      <header className="team-header">
-        <h1>My Team</h1>
-        <div className="team-count" id="team-count">0</div>
-        <div className="team-sub">Members across 3 levels</div>
+    <header className="team-header">
+      <h1>My Team</h1>
+      <div className="team-count">0</div>
+      <div className="team-sub">Members across 3 levels</div>
       <div className="team-iconbox">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
@@ -102,7 +95,7 @@ document.querySelectorAll("[data-copy]").forEach((btn) => {
               <rect x="4" y="17" width="16" height="4" rx="1" />
             </svg>
           </div>
-          <div className="team-val" id="teamRecharge">₹0.00</div>
+          <div className="team-val">₹0</div>
           <div className="team-lbl">Team recharge</div>
         </div>
 
@@ -114,7 +107,7 @@ document.querySelectorAll("[data-copy]").forEach((btn) => {
               <rect x="4" y="17" width="16" height="4" rx="1" />
             </svg>
           </div>
-          <div className="team-val" id="teamWithdraw">₹0.00</div>
+          <div className="team-val">₹0</div>
           <div className="team-lbl">Team withdraw</div>
         </div>
 
@@ -127,7 +120,7 @@ document.querySelectorAll("[data-copy]").forEach((btn) => {
               <line x1="22" y1="11" x2="16" y2="11" />
             </svg>
           </div>
-          <div className="team-val" id="teamMembers">0</div>
+          <div className="team-val">0</div>
           <div className="team-lbl">Team members</div>
         </div>
       </section>
