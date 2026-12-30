@@ -89,8 +89,11 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(circle at 20% 30%, rgba(255, 215, 64, 0.32), transparent 45%),
-        radial-gradient(circle at 82% 20%, rgba(255, 255, 255, 0.25), transparent 50%);
+        linear-gradient(rgba(230, 0, 18, 0.6), rgba(230, 0, 18, 0.6)),
+        url('/image/17f39d4215a18ce1eef8.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
       pointer-events: none;
     }
 
