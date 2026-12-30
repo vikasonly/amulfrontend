@@ -205,7 +205,7 @@
     .page-task .spins-card {
       position: relative;
       z-index: 4;
-      margin: -34px 14px 0;
+      margin: 16px 14px 0;
       background: var(--card);
       border-radius: 24px;
       box-shadow: 0 18px 34px -20px rgba(74, 0, 6, 0.28);
