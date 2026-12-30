@@ -84,7 +84,7 @@ async function submitRecharge() {
   <div className="page">
     <div className="scroll-container">
       
-      <header className="rh">
+      <header className="rh" style={{backgroundImage: "url('/image/17f39d4215a18ce1eef8.jpg')", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", backgroundColor: "rgba(230, 0, 18, 0.85)"}}>
         <div className="rh-deco"></div>
         <div className="rh-deco-2"></div>
         <div className="rh-top">
