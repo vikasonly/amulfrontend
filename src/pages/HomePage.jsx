@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { apiFetch, showToastById, submitPayuForm, API_BASE } from '../lib/api.js';
 import '../styles/Home.css';
+import amulLogo from '../assets/images/amul-ghee-logo.png';
 
 export default function HomePage() {
   const navigate = useNavigate();
@@ -258,7 +259,7 @@ return () => {
                 </svg>
             </button>
             <div className="pop-top">
-                <div className="pop-logo"><img src="https://www.bbassets.com/media/uploads/p/xl/40050536_6-amul-ghee.jpghttps://www.bbassets.com/media/uploads/p/xl/40050536_6-amul-ghee.jpg" alt="" /></div>
+                <div className="pop-logo"><img src={amulLogo} alt="" /></div>
                 <div className="pop-title">Welcome To AmulGhee</div>
                 <span className="pop-uline"></span>
             </div>
