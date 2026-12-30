@@ -61,10 +61,9 @@ function openBuy(btn) {
   document.getElementById("cfAmt").textContent = btn.getAttribute("data-price");
   document.getElementById("cfDaily").textContent = btn.getAttribute("data-daily");
   document.getElementById("cfDays").textContent = btn.getAttribute("data-days");
-  const image = btn.getAttribute("data-image");
   const imgEl = document.getElementById("cfImg");
-  if (image) { imgEl.style.backgroundImage = "url('" + image + "')"; imgEl.textContent = ''; }
-  else { imgEl.style.backgroundImage = ''; imgEl.style.background = 'linear-gradient(135deg,#FF6B7D,#E60012,#A80010)'; imgEl.textContent = '🍫'; }
+  imgEl.style.backgroundImage = "url('" + amulLogo + "')";
+  imgEl.textContent = '';
   // fetch wallet balance
   apiFetch('/api/auth/me').then(async (r) => {
     if (r.ok) {

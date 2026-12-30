@@ -792,11 +792,12 @@
         }
 
         .page-home .cf-img {
-            width: 96px;
-            height: 96px;
-            border-radius: 22px;
-            background-size: cover;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-size: contain;
             background-position: center;
+            background-repeat: no-repeat;
             background-color: var(--purple-pale);
             box-shadow: 0 12px 24px -12px rgba(74, 0, 6, .6);
             display: flex;
