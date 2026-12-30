@@ -108,7 +108,11 @@ async function handleSubmit(e) {
     data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.error || 'Request failed');
     showToast('Success');
-    setTimeout(function () { navigate('/login'); }, 600);
+    if (currentModeRef.current === 'register') {
+      setTimeout(function () { navigate('/home'); }, 600);
+    } else {
+      setTimeout(function () { navigate('/home'); }, 600);
+    }
   } catch (err) {
     showToast(err.message || 'Server error');
     btn.disabled = false; label.textContent = orig;
