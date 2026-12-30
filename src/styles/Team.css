@@ -701,6 +701,17 @@
         font-size: 15px;
       }
 
+      .page-team .team-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .page-team .team-col+.team-col {
+        border-left: 0;
+        border-top: 1px solid #F6E6E8;
+        margin-top: 10px;
+        padding-top: 12px;
+      }
+
       .page-team .grow-banner {
         flex-direction: column;
         align-items: flex-start;
